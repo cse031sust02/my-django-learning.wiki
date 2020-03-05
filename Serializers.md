@@ -3,7 +3,7 @@ Here is our Article Model :
 from django.db import models
 
 class Article(models.Model):
-    pub_date = models.DateField()
+    pub_date = models.DateField(null=True)
     title = models.CharField(max_length=200)
     content = models.TextField()
 
