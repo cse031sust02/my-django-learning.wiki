@@ -66,3 +66,28 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> articles_serialized.data
 [OrderedDict([('title', 'My first Article')])]
 ```
+
+As we can see, We have control on what we get (in that case we are only getting the 'titles' in the response).
+ 
+Also, We can easily validate data before posting to db. Here is an example :
+
+```python
+...
+>>> json_invalid_data = {'name': 'My Another Article'}
+>>> serializer = ArticleSerializer(data=json_invalid_data)
+>>> serializer.is_valid()
+False
+>>> serializer.save()
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "/home/talha/.local/share/virtualenvs/my-django-learning-KgImppgC/lib/python3.7/site-packages/rest_framework/serializers.py", line 182, in save
+    'You cannot call `.save()` on a serializer with invalid data.'
+AssertionError: You cannot call `.save()` on a serializer with invalid data.
+>>> json_valid_data = {'title': 'My Another Article'}
+>>> serializer = ArticleSerializer(data=json_valid_data)
+>>> serializer.is_valid()
+True
+>>> serializer.save()
+<Article: My Another Article>
+>>> 
+```
