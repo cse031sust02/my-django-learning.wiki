@@ -114,7 +114,7 @@ There are 3 Base views which provide much of the functionality needed to create 
 - RedirectView : RedirectView provides a HTTP redirect
 - TemplateView : TemplateView extends the base class to make it also render a template. 
 
-These base views may not provide all the capabilities required for projects, in which case there are Mixins which extend what base views can do. Here is the list of other [built in class-based views](https://docs.djangoproject.com/en/3.0/ref/class-based-views/ ).
+These base views may not provide all the capabilities required for projects, in which case there are Mixins which extend what base views can do. Here is the list of other [built in class-based views](https://docs.djangoproject.com/en/3.0/ref/class-based-views/ ). Also [this site](http://ccbv.co.uk/) is good to discover each of Django's class-based generic views. 
 
 While a minimal class-based view does not require any class attributes to perform its job, class attributes are useful in many class-based designs. 
 ```python
