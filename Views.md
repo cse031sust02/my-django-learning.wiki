@@ -11,11 +11,9 @@ Each view is responsible for doing **one** of two things:
 Views are represented by either a Python function, or a method of a Python class. In the early days of Django, there were only function-based views (FBVs), then added class-based views (CBVs).
 
 Django’s views have three requirements:
-
-    They are callable. A view can be either function or a class-based view. CBVs inherit the method as_view() which uses a dispatch() method to call the appropriate method depending on the HTTP verb (get, post, etc)
-    They must accept an HttpRequest object as its first positional argument
-    They must return an HttpResponse object or raise an exception.
-
+- They are callable. A view can be either function or a class-based view. CBVs inherit the method as_view() which uses a dispatch() method to call the appropriate method depending on the HTTP verb (get, post, etc)
+- They must accept an HttpRequest object as its first positional argument
+- They must return an HttpResponse object or raise an exception.
 
 Views should have access to a *request* object – which stores metadata about the current request. The object should be passed directly to a view function, rather than the view function having to access the request data from a global variable.
 
