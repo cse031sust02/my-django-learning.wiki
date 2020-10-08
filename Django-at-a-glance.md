@@ -8,6 +8,7 @@ When a Django webpage is displayed, the process goes something like this:
 
 more details : https://docs.djangoproject.com/en/stable/intro/overview/#django-at-a-glance
 
+
 ## Install Django
 
 The recommended way to install Django is to using pip. Instead of installing Django (or any other project specific packages) systemwide, it is more practical to install it in the virtual environment. I use pipenv for my projects.
@@ -16,21 +17,42 @@ The recommended way to install Django is to using pip. Instead of installing Dja
 $ pipenv install django
 ```
 
-## Basic Steps
 
-- **Create new project**
+## Terminology : 
+
+#### Django Project :
+A Django Project is Python package which that contains all the settings for an instance of Django. This would include database configuration, Django-specific options and application-specific settings. 
+
+#### Django App :
+An Django app is a Web application that does something – e.g., a Weblog system, a database of public records or a small poll app.
+
+ > A project is a collection of configuration and apps for a particular website. A project can contain multiple apps. An app can be in multiple projects.
+
+src : [official doc](https://docs.djangoproject.com/en/3.1/intro/tutorial01/#creating-the-polls-app)
+
+
+## Setting up a Django project
+
+- create new project
 ```
 $ django-admin startproject {My_Project_Name} .
 ```
-> it will create a new directory in our current directory. for more details on the project directory. please visit the official doc(https://docs.djangoproject.com/en/stable/intro/tutorial01/#creating-a-project)
 
+> it will create a new directory in our current directory. for more details on the project directory. please visit the official doc.
 
-- **Create new app**
+- run the development server
+$ python manage.py runserver
+
+src : [official doc](https://docs.djangoproject.com/en/3.1/intro/tutorial01/#creating-a-project)
+
+## Creating a Django App 
+
+- create new app
 ```
 $ python manage.py startapp {My_APP_Name}
 ```
 
-- **Add the new app in settings**
+- add the new app in project's setting
 ```
 settings.py
 ------------------
@@ -45,21 +67,20 @@ INSTALLED_APPS = [
 ]
 ```
 
-- **Setup database**
-  - in settings.py file, configure the the database settings
+- setup database
   - create db models in models.py
   - run makemigrations and migrate command to create the database tables automatically
   - to add those models to django admin panel, register the models in admin.py
 
-- **Design URLs**
-  - add a new file named urls.py in newly created app. And write routes for that app there
+- design URLs
+  - create a new file called urls.py in newly created app. And write routes for that app there
   - in project's urls.py file, include that app's urls
 
-- **Write views**
+- write views
   - write the views in views.py
 
 
-## Django APP Structure
+## Django App Structure
 
 Django project are consists of apps (i.e, blog, store). We can plug and play those apps from projects to projects.
 
@@ -85,3 +106,5 @@ The structure of an app is like below :
 - views.py : write views here
 - migrations : migration file are (automatically) created here 
 - tests : write tests here
+
+> Our apps can live anywhere on our Python path. But it is best to create our apps in the same directory as our manage.py file so that it can be imported as its own top-level module, rather than a submodule.
