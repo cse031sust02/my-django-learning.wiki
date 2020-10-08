@@ -30,6 +30,8 @@ An Django app is a Web application that does something – e.g., a Weblog system
 
 src : [official doc](https://docs.djangoproject.com/en/3.1/intro/tutorial01/#creating-the-polls-app)
 
+more details : https://docs.djangoproject.com/en/3.1/ref/applications/#projects-and-applications
+
 
 ## Setting up a Django project
 
