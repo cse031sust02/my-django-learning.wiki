@@ -16,41 +16,46 @@ The recommended way to install Django is to using pip. Instead of installing Dja
 $ pipenv install django
 ```
 
-## Basic Setup
+## Basic Steps
 
-- create new project
+- **Create new project**
 ```
 $ django-admin startproject {My_Project_Name} .
 ```
+> it will create a new directory in our current directory. for more details on the project directory. please visit the official doc(https://docs.djangoproject.com/en/stable/intro/tutorial01/#creating-a-project)
 
-- create new app
+
+- **Create new app**
 ```
 $ python manage.py startapp {My_APP_Name}
 ```
 
-- add the new app in settings.py
+- **Add the new app in settings**
 ```
-	# Application definition
+settings.py
+------------------
 
-	INSTALLED_APPS = [
-	    'django.contrib.admin',
-	    ...
-	    ...
-	    '{My_APP_Name}'
-	]
+# Application definition
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    ...
+    ...
+    '{My_APP_Name}'
+]
 ```
 
-- setup database
+- **Setup database**
   - in settings.py file, configure the the database settings
   - create db models in models.py
   - run makemigrations and migrate command to create the database tables automatically
   - to add those models to django admin panel, register the models in admin.py
 
-- design URLs
+- **Design URLs**
   - add a new file named urls.py in newly created app. And write routes for that app there
   - in project's urls.py file, include that app's urls
 
-- write views
+- **Write views**
   - write the views in views.py
 
 
