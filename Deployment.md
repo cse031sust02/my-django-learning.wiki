@@ -4,7 +4,9 @@ Django currently supports two interfaces :
 - WSGI : It is the main Python standard for communicating between Web servers and applications, but it only supports synchronous code.
 - ASGI  : It is the new, asynchronous-friendly standard that will allow your Django site to use asynchronous Python features, and asynchronous Django features as they are developed.
 
-Django’s primary deployment platform is [WSGI](https://wsgi.readthedocs.io/en/latest/index.html). WSGI is the Web Server Gateway Interface which was defined in [PEP­0333](https://www.python.org/dev/peps/pep-0333/). Django’s `startproject` management command sets up a minimal default WSGI configuration for us, which we can tweak as needed, and direct any WSGI-compliant application server to use. 
+Django’s primary deployment platform is [WSGI](https://wsgi.readthedocs.io/en/latest/index.html). WSGI is the **W**eb **S**erver **G**ateway **I**nterface which was defined in [PEP­0333](https://www.python.org/dev/peps/pep-0333/). It is actually a specification which describes how a web server communicates with web applications.
+
+Django’s `startproject` management command sets up a minimal default WSGI configuration for us, which we can tweak as needed, and direct any WSGI-compliant application server to use.
 
 We can start a development server simply using the command below
 ```
