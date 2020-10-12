@@ -21,7 +21,7 @@ $ pipenv install django
 ## Terminology : 
 
 #### Django Project :
-A Django Project is Python package which that contains all the settings for an instance of Django. This would include database configuration, Django-specific options and application-specific settings. 
+A Django Project is Python package which contains all the settings for an instance of Django. This would include database configuration, Django-specific options and application-specific settings. 
 
 #### Django App :
 An Django app is a Web application that does something – e.g., a Weblog system, a database of public records or a small poll app.
@@ -43,7 +43,9 @@ $ django-admin startproject {My_Project_Name} .
 > it will create a new directory in our current directory. for more details on the project directory. please visit the official doc.
 
 - run the development server
+```
 $ python manage.py runserver
+```
 
 src : [official doc](https://docs.djangoproject.com/en/3.1/intro/tutorial01/#creating-a-project)
 
@@ -109,4 +111,4 @@ The structure of an app is like below :
 - migrations : migration file are (automatically) created here 
 - tests : write tests here
 
-> Our apps can live anywhere on our Python path. But it is best to create our apps in the same directory as our manage.py file so that it can be imported as its own top-level module, rather than a submodule.
+> Our apps can live anywhere on our Python path. It is best to create our apps in the same directory as our manage.py file so that it can be imported as its own top-level module, rather than a submodule.
