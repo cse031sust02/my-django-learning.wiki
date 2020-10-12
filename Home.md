@@ -40,14 +40,37 @@ more details : https://docs.djangoproject.com/en/3.1/ref/applications/#projects-
 $ django-admin startproject {My_Project_Name} .
 ```
 
-> it will create a new directory in our current directory. for more details on the project directory. please visit the official doc.
-
 - run the development server
 ```
 $ python manage.py runserver
 ```
 
+
+## Django Project Structure
+
+The project Python package is defined primarily by a settings module, but it contains other things too.
+
+The structure of the project package is as below : 
+
+```
+[my-project]/                <- project container
+├── [My_Project_Name]/       <- Python package for the Django project
+│      ├── __init__.py
+│      ├── asgi.py
+│      ├── settings.py
+│      ├── urls.py
+│      └── wsgi.py
+└── manage.py
+```
+
+- asgi.py : An entry-point for ASGI-compatible web servers to serve this project
+- settings.py : settings/configuration for this Django project
+- urls.py : the root URL configuration of the project
+- wsgi.py : An entry-point for WSGI-compatible web servers to serve this project
+- manage.py : A command-line utility to interact with this Django project
+
 src : [official doc](https://docs.djangoproject.com/en/3.1/intro/tutorial01/#creating-a-project)
+
 
 ## Creating a Django App 
 
@@ -91,7 +114,7 @@ Django project are consists of apps (i.e, blog, store). We can plug and play tho
 The structure of an app is like below : 
 
 ```
-├── blog
+├── {My_APP_Name}
 │   ├── admin.py
 │   ├── apps.py
 │   ├── __init__.py
