@@ -109,9 +109,9 @@ INSTALLED_APPS = [
 
 ## Django App Structure
 
-Django project are consists of apps (i.e, blog, store). We can plug and play those apps from projects to projects.
+Django project are consists of apps (i.e, blog, store). We can plug and play those apps from projects to projects. Applications include some combination of models, views, templates, template tags, static files, URLs, middleware, etc
 
-The structure of an app is like below : 
+The structure of an Django app is as below : 
 
 ```
 ├── {My_APP_Name}
