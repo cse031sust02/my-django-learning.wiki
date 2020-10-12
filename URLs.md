@@ -1,7 +1,6 @@
 ## Overview
 To design URLs for an app, We need to create a Python module informally called a URLconf (URL configuration). This module is pure Python code and is a mapping between URL path expressions to Python functions (our views).
 
-Note that, The URLconf doesn’t look at the request method. In other words, all request methods – POST, GET, HEAD, etc. – will be routed to the same function for the same URL. Also, This does not look at the GET or POST parameters, or the domain name.
 
 ## How Django processes a request 
 
@@ -14,3 +13,28 @@ When a user requests a page from any Django-powered site, this is the algorithm 
   - If the matched URL pattern returned no named groups, then the matches from the regular expression are provided as positional arguments.
   - The keyword arguments are made up of any named parts matched by the path expression, overridden by any arguments specified in the optional kwargs argument to django.urls.path() or django.urls.re_path()
 - If no URL pattern matches, or if an exception is raised during any point in this process, Django invokes an appropriate error-handling view.
+
+
+## More
+
+- urlpatterns should be a sequence of path() and/or re_path() instances. If the paths and converters syntax isn’t sufficient for defining your URL patterns, you can also use regular expressions. To do so, use re_path() instead of path(). 
+```
+urlpatterns = [
+    path('articles/2003/', views.special_case_2003),
+    re_path(r'^articles/(?P<year>[0-9]{4})/$', views.year_archive)
+]
+```
+
+- urlpatterns can “include” other URLconf modules
+```
+urlpatterns = [
+    # ... snip ...
+    path('community/', include('aggregator.urls')),
+    path('contact/', include('contact.urls')),
+    # ... snip ...
+]
+```
+
+- The URLconf doesn’t look at the request method. In other words, all request methods – POST, GET, HEAD, etc. – will be routed to the same function for the same URL.
+
+*Source* : [official doc](https://docs.djangoproject.com/en/stable/topics/http/urls/)
