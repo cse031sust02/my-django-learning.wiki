@@ -40,6 +40,10 @@ Whenever we create or change a Model, we nees to :
 - Run `python manage.py makemigrations` to create migrations for those changes
 - Run `python manage.py migrate` to apply those changes to the database.
 
+If we want to check what SQL any migration would run, we can use the `sqlmigrate` command like below:
+```bash
+$ python manage.py sqlmigrate events 0001_initial
+```
 
 ## Play with the Database API :
 
