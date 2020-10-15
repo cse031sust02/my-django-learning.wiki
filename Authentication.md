@@ -30,3 +30,7 @@ It is possible to customize authentication in Django
 		- use **login_required** decorator in our views to restrict unauthenticated users
 		- use **permission_required** decorator in our views to restrict unauthorized users
 - logout : logout a user using the logout() function. session data is cleaned out.
+
+
+## Source : 
+- [Official Doc](https://docs.djangoproject.com/en/stable/topics/auth)
