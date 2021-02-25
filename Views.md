@@ -20,7 +20,7 @@ Views should have access to a *request* object – which stores metadata about t
 ---
 
 ## Function Based Views
-Function based views are written using a python function which recieves the *reqyest* object and returns an HttpResponse Object.
+Function based views are written using a python function which recieves the *request* object and returns an HttpResponse Object.
 
 ```python
 [urls.py]
