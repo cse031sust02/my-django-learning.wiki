@@ -24,7 +24,7 @@ $ pipenv install django
 A Django Project is Python package which contains all the settings for an instance of Django. This would include database configuration, Django-specific options and application-specific settings. 
 
 #### Django App :
-An Django app is usually a Web application that does something – e.g., a Weblog system, a database of public records or a small poll app. Applications include some combination of models, views, templates, template tags, static files, URLs, middleware, etc. Each application we write in Django consists of a Python package that follows a certain convention. Django comes with a utility that automatically generates the basic directory structure of an app, so we can focus on writing code rather than creating directories.
+Django apps are usually a Web applications that does something – e.g., a Weblog system, a database of public records or a small poll app. Applications include some combination of models, views, templates, template tags, static files, URLs, middleware, etc. Each application we write in Django consists of a Python package that follows a certain convention. Django comes with a utility that automatically generates the basic directory structure of an app, so we can focus on writing code rather than creating directories.
 
  > A project is a collection of configuration and apps for a particular website. A project can contain multiple apps. An app can be in multiple projects.
 
