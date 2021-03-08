@@ -164,6 +164,10 @@ Function-based generic views were introduced to abstract the common idioms and p
 
 > All the function-based generic views that existed in Django 1.2 have analogs as class-based generic views in Django 1.3 - [Django Docs](https://django.readthedocs.io/en/1.4.X/topics/generic-views-migration.html)
 
+## Summary
+
+In the beginning there was only function based view. Function-based generic views were introduced to abstract common idioms and patterns found in view development and ease view development for the common cases. But they covered the simple cases only. There was no way to extend or customize. Class-based generic views were created with the same objective as function-based generic views, to make view development easier. Class-based generic views are more extensible and flexible than their function-based counterparts.
+
 #### References
 
 - https://www.youtube.com/watch?v=uPRabryhv5k
