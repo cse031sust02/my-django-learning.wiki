@@ -63,16 +63,25 @@ def artcile_list(request):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 ```
 
+#### Function based generic views
+
+Early on it was recognized that there were common idioms and patterns found in view development. Function-based generic views were introduced to abstract these patterns and ease view development for the common cases.
+
+The problem with function-based generic views is that while they covered the simple cases well, there was no way to extend or customize them beyond some configuration options, limiting their usefulness in many real-world applications.
+
+Src : [Django Docs](https://docs.djangoproject.com/en/3.0/topics/class-based-views/intro/#the-relationship-and-history-of-generic-views-class-based-views-and-class-based-generic-views)
+
 ---
 
 ## Class Based Views
 
-Views can be more than just a function, and Django provides an example of some classes which can be used as views. Class-based views do not replace function-based views, but have certain differences and advantages when compared to function-based views:
+Views can be more than just a function, and Django provides an example of some classes which can be used as views. Class-based generic views [were created](https://docs.djangoproject.com/en/3.0/topics/class-based-views/intro/#the-relationship-and-history-of-generic-views-class-based-views-and-class-based-generic-views) with the same objective as function-based generic views, to make view development easier. 
 
+Class-based views do not replace function-based views, but have certain differences and advantages when compared to function-based views:
 - Organization of code related to specific HTTP methods (GET, POST, etc.) can be addressed by separate methods instead of conditional branching.
 - Object oriented techniques such as mixins (multiple inheritance) can be used to factor code into reusable components.
 
-At its core, a class-based view allows you to respond to different HTTP request methods with different class instance methods, instead of with conditionally branching code inside a single view function.
+At its core, a class-based view allows us to respond to different HTTP request methods with different class instance methods, instead of with conditionally branching code inside a single view function.
 
 HTTP GET in a view function:
 ```python
@@ -84,7 +93,7 @@ def my_view(request):
         return HttpResponse('result')
 ```
 
-In a class-based view:
+HTTP GET In a class-based view:
 ```python
 from django.http import HttpResponse
 from django.views import View
@@ -107,10 +116,9 @@ urlpatterns = [
 ]
 ```
 
-### Base views
+#### Base views
 
-There are 3 Base views which provide much of the functionality needed to create Django views. We can think of them as parent views, which can be used by themselves or inherited from.
-
+There are 3 Base views which provide much of the functionality needed to create Django views:
 - View : View class is the the master class-based base view. All other class-based views inherit from this base class. It handles linking the view into the URLs, HTTP method dispatching and other common features. 
 - RedirectView : RedirectView provides a HTTP redirect
 - TemplateView : TemplateView extends the base class to make it also render a template. 
@@ -118,6 +126,7 @@ There are 3 Base views which provide much of the functionality needed to create 
 These base views may not provide all the capabilities required for projects, in which case there are Mixins which extend what base views can do. Here is the list of other [built in class-based views](https://docs.djangoproject.com/en/3.0/ref/class-based-views/ ). Also [this site](http://ccbv.co.uk/) is good to discover each of Django's class-based generic views. 
 
 While a minimal class-based view does not require any class attributes to perform its job, class attributes are useful in many class-based designs. 
+
 ```python
 from django.http import HttpResponse
 from django.views import View
@@ -129,13 +138,11 @@ class GreetingView(View):
         return HttpResponse(self.greeting)
 ```
 
-### Generic Views
+#### Generic Views
 
-Django’s generic views are built off of those base views, and were developed as a shortcut for common usage patterns such as displaying the details of an object. They take certain common idioms and patterns found in view development and abstract them so that you can quickly write common views of data without having to repeat yourself.
+The generic class-based-views was introduced to address the common use cases in a Web application, such as creating new objects, form handling, list views, pagination, archive views and so on.
 
-more details : https://www.youtube.com/watch?v=uPRabryhv5k
-
-All the cool features of generic views come from changing the attributes set on the generic view.
+Django’s generic views are built off of those base views, and were developed to address the common use cases in a Web application, such as creating new objects, form handling, list views, pagination and so on. We can quickly write common views using generic views without having to repeat ourself.
 
 example :
 ```python
@@ -148,12 +155,18 @@ example :
 	    context_object_name = 'my_favorite_publishers'
 ```
 
-> Most generic views require the *queryset* key, which is a QuerySet instance.
+> All the cool features of generic views come from changing the attributes set on the generic view. Most generic views require the *queryset* key, which is a QuerySet instance.
 
 
-#### *Function-based* vs *Class-based* Generic Views 
+#### *Function-based* vs *Class-based* Generic Views
+
 Function-based generic views were introduced to abstract the common idioms and patterns and ease view development for the common cases. But the problem with function-based generic views is that while they covered the simple cases well, there was no way to extend or customize them beyond some configuration options, limiting their usefulness in many real-world applications. Class-based generic views were created with the same objective as function-based generic views, to make view development easier. However, the way the solution is implemented, through the use of mixins, provides a toolkit that results in class-based generic views being more extensible and flexible than their function-based counterparts.
 
-more details : https://medium.com/@ksarthak4ever/django-class-based-views-vs-function-based-view-e74b47b2e41b
-
 > All the function-based generic views that existed in Django 1.2 have analogs as class-based generic views in Django 1.3 - [Django Docs](https://django.readthedocs.io/en/1.4.X/topics/generic-views-migration.html)
+
+#### References
+
+- https://www.youtube.com/watch?v=uPRabryhv5k
+- https://www.youtube.com/watch?v=oA60bl_HFIk
+- https://www.youtube.com/playlist?list=PLOLrQ9Pn6caxNb9eFZJ6LfY29nZkKmmXT
+- https://medium.com/@ksarthak4ever/django-class-based-views-vs-function-based-view-e74b47b2e41b
