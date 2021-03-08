@@ -1,4 +1,5 @@
 # Django Views
+
 src : https://docs.djangoproject.com/en/3.0
 
 As stated in the [Django Documentation](https://docs.djangoproject.com/en/3.0/topics/http/views/), A view is a Python function that takes a Web request and returns a Web response. This response can be the HTML contents of a Web page, or a redirect, or a 404 error, or an XML document, or an image . . . or anything, really.
@@ -20,6 +21,7 @@ Views should have access to a *request* object – which stores metadata about t
 ---
 
 ## Function Based Views
+
 Function based views are written using a python function which receives the *request* object and returns an HttpResponse Object.
 
 ```python
@@ -64,6 +66,7 @@ def artcile_list(request):
 ---
 
 ## Class Based Views
+
 Views can be more than just a function, and Django provides an example of some classes which can be used as views. Class-based views do not replace function-based views, but have certain differences and advantages when compared to function-based views:
 
 - Organization of code related to specific HTTP methods (GET, POST, etc.) can be addressed by separate methods instead of conditional branching.
@@ -127,7 +130,10 @@ class GreetingView(View):
 ```
 
 ### Generic Views
+
 Django’s generic views are built off of those base views, and were developed as a shortcut for common usage patterns such as displaying the details of an object. They take certain common idioms and patterns found in view development and abstract them so that you can quickly write common views of data without having to repeat yourself.
+
+more details : https://www.youtube.com/watch?v=uPRabryhv5k
 
 All the cool features of generic views come from changing the attributes set on the generic view.
 
@@ -147,7 +153,7 @@ example :
 
 #### *Function-based* vs *Class-based* Generic Views 
 Function-based generic views were introduced to abstract the common idioms and patterns and ease view development for the common cases. But the problem with function-based generic views is that while they covered the simple cases well, there was no way to extend or customize them beyond some configuration options, limiting their usefulness in many real-world applications. Class-based generic views were created with the same objective as function-based generic views, to make view development easier. However, the way the solution is implemented, through the use of mixins, provides a toolkit that results in class-based generic views being more extensible and flexible than their function-based counterparts.
-> All the function-based generic views that existed in Django 1.2 have analogs as class-based generic views in Django 1.3 - [Django Docs](https://django.readthedocs.io/en/1.4.X/topics/generic-views-migration.html)
 
-# References 
-- https://medium.com/@ksarthak4ever/django-class-based-views-vs-function-based-view-e74b47b2e41b
+more details : https://medium.com/@ksarthak4ever/django-class-based-views-vs-function-based-view-e74b47b2e41b
+
+> All the function-based generic views that existed in Django 1.2 have analogs as class-based generic views in Django 1.3 - [Django Docs](https://django.readthedocs.io/en/1.4.X/topics/generic-views-migration.html)
