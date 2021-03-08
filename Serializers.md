@@ -1,3 +1,15 @@
+## Intro
+Serialization is the process of converting an object into a stream of bytes to store the object or transmit it to memory, a database, or a file. Its main purpose is to save the state of an object in order to be able to recreate it when needed. The reverse process is called deserialization. Serialization allows the developer to save the state of an object and re-create it as needed. --[C# Docs](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/serialization/#how-serialization-works)
+
+Serializers allow complex data such as querysets and model instances to be converted to native Python datatypes that can then be easily rendered into JSON, XML or other content types. Serializers also provide deserialization, which allows the serialized data to be converted back into complex types. -- [DRF Docs](https://www.django-rest-framework.org/api-guide/serializers/)
+
+
+## Django Core Serializers
+
+[Django core serializers](https://docs.djangoproject.com/en/3.0/topics/serialization/) are meant for the purpose of serializing entire model instances into XML, JSON, or YAML, and vice versa. They don't do anything besides just serializing.
+
+#### Example:
+
 Here is our Article Model :
 ```python
 from django.db import models
@@ -11,12 +23,7 @@ class Article(models.Model):
         return self.title
 ```
 
-## Django Core Serializers
-
-[Django core serializers](https://docs.djangoproject.com/en/3.0/topics/serialization/) are meant for the purpose of serializing entire model instances into XML, JSON, or YAML, and vice versa. They don't do anything besides just serializing.
-
-Here is an example :
-
+Now, Let's use the Django core serializer.
 ```python
 Python 3.7.5 (default, Nov  7 2019, 10:50:52) 
 [GCC 8.3.0] on linux
