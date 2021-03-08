@@ -1,5 +1,5 @@
 ## Intro
-Serialization is the process of converting an object into a stream of bytes to store the object or transmit it to memory, a database, or a file. Its main purpose is to save the state of an object in order to be able to recreate it when needed. The reverse process is called deserialization. Serialization allows the developer to save the state of an object and re-create it as needed. --[C# Docs](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/serialization/#how-serialization-works)
+Serialization is the process of converting an object into a stream of bytes to store the object or transmit it to memory, a database, or a file. Its main purpose is to save the state of an object in order to be able to recreate (deserialization) it when needed. --[C# Docs](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/serialization/#how-serialization-works)
 
 Serializers allow complex data such as querysets and model instances to be converted to native Python datatypes that can then be easily rendered into JSON, XML or other content types. Serializers also provide deserialization, which allows the serialized data to be converted back into complex types. -- [DRF Docs](https://www.django-rest-framework.org/api-guide/serializers/)
 
