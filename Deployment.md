@@ -1,3 +1,30 @@
+# Concepts
+
+Hosting a web application usually requires the orchestration of three actors:
+1) Web Server
+2) Gateway
+3) Application
+
+### Web Server:
+The web server receives an HTTP request from the client (the browser) and is usually responsible for load balancing, proxying requests to other processes, serving static files, caching and more. The web server usually interprets the request and sends it to the gateway. 
+Example: Apache and Nginx
+
+### Gateway:
+The gateway translates the request received from the web server so the application can handle it.
+Example : Gunicorn
+
+### Application:
+The app takes the interpreted request, process it using the logic you implemented as a developer, and returns a response.
+Example : Our Django Application
+
+So, It basically works like this :
+[WEB Server] -----------> [Gateway] ----------> [Application]
+
+**Source:**  https://medium.com/hackernoon/deploy-django-app-with-nginx-gunicorn-postgresql-supervisor-9c6d556a25ac
+
+
+# Deploying Django
+
 As Django is a web framework, it needs a web server in order to operate. And since most web servers don’t natively speak Python, we need an interface to make that communication happen.
 
 Django currently supports two interfaces :
@@ -23,9 +50,9 @@ So our deployment can basically look like this :
 
 We should also run through our [deployment checklist](https://docs.djangoproject.com/en/3.0/howto/deployment/checklist/) to ensure that our configurations are suitable.
 
-src : 
+**Source:** 
 - https://docs.djangoproject.com/en/3.0/howto/deployment/
 - https://docs.djangoproject.com/en/3.0/howto/deployment/wsgi/
 
-Good Reads : 
+**Good Reads:**
 - https://medium.com/hackernoon/deploy-django-app-with-nginx-gunicorn-postgresql-supervisor-9c6d556a25ac
