@@ -52,3 +52,6 @@ We should also run through our [deployment checklist](https://docs.djangoproject
 - https://docs.djangoproject.com/en/3.0/howto/deployment/
 - https://docs.djangoproject.com/en/3.0/howto/deployment/wsgi/
 - https://medium.com/hackernoon/deploy-django-app-with-nginx-gunicorn-postgresql-supervisor-9c6d556a25ac
+
+**Good Reads:**
+- https://stackoverflow.com/questions/43044659/what-is-the-purpose-of-using-nginx-with-gunicorn
