@@ -55,3 +55,4 @@ We should also run through our [deployment checklist](https://docs.djangoproject
 
 **Good Reads:**
 - https://stackoverflow.com/questions/43044659/what-is-the-purpose-of-using-nginx-with-gunicorn
+- https://serverfault.com/questions/331256/why-do-i-need-nginx-and-something-like-gunicorn
