@@ -1,4 +1,4 @@
-## One to Many Relationship
+## Many to One Relationship
 
 ```python
 models.py
@@ -43,3 +43,6 @@ mackbook = Gadget.objects.get(id=2)
 john.gadget_set.add(mackbook)
 
 ```
+
+## Good Read
+- https://stackoverflow.com/a/19924648
