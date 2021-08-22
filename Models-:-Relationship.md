@@ -38,6 +38,8 @@ gadget_student_name = gadget.student.name
 gadgets.filter(student__name="Talha")
 
 ## MIX
-student.gadget_set.add(gadget)
+john = Student.objects.get(id=2)
+mackbook = Gadget.objects.get(id=2)
+john.gadget_set.add(mackbook)
 
 ```
