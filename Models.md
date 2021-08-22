@@ -44,6 +44,9 @@ If we want to check what SQL any migration would run, we can use the `sqlmigrate
 ```bash
 $ python manage.py sqlmigrate events 0001_initial
 ```
+> The sqlmigrate command doesn’t actually run the migration on our database - instead, it prints it to the screen so that we can see what SQL Django thinks is required
+> We can also run `python manage.py check` to checks for any problems in your project without making migrations or touching the database.
+
 
 ## Database API
 
