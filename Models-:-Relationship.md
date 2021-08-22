@@ -13,6 +13,7 @@ class Student(models.Model):
 
 class Gadget(models.Model):
     title = models.CharField(max_length=255)
+    type = models.CharField(max_length=255)
     student = models.ForeignKey(Student, on_delete=models.CASCADE)
 ```
 
@@ -22,4 +23,5 @@ views.py
 # To get the gadgets of a student
 student = Student.objects.get(id=1)
 student_gadgets = student.gadget_set.all()
+student_iphones = student.gadget_set.filter(type='phone')
 ```
