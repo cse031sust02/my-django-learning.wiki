@@ -37,4 +37,7 @@ gadget_student_name = gadget.student.name
 # get only Talha's gadgets
 gadgets.filter(student__name="Talha")
 
+## MIX
+student.gadget_set.add(gadget)
+
 ```
