@@ -20,8 +20,12 @@ class Gadget(models.Model):
 ```python
 views.py
 
-# To get the gadgets of a student
 student = Student.objects.get(id=1)
+
+# To get the gadgets of the student
 student_gadgets = student.gadget_set.all()
-student_iphones = student.gadget_set.filter(type='phone')
+student_phones = student.gadget_set.filter(type='phone')
+
+# To create a new gadgets of the student
+student.gadget_set.create(title='Iphone 7', type='phone')
 ```
