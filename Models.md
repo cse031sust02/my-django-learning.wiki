@@ -74,6 +74,9 @@ Event.objects.all()
 Event.objects.get(id=1)
 Event.objects.get(name="3D Exhibitions")
 Event.objects.get(id=1, name="3D Exhibitions")
+# Django provides a shortcut for primary-key exact lookups
+# The following is identical to Event.objects.get(id=1).
+Event.objects.get(pk=1)
 
 # if we try to get an item that does not exist, then it will raise an exception
 Event.objects.get(name="Lorel Ipsum")
