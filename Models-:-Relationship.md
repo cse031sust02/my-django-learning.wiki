@@ -20,6 +20,7 @@ class Gadget(models.Model):
 ```python
 views.py
 
+## STUDENT SIDE
 student = Student.objects.get(id=1)
 
 # To get the gadgets of the student
@@ -28,4 +29,12 @@ student_phones = student.gadget_set.filter(type='phone')
 
 # To create a new gadgets of the student
 student.gadget_set.create(title='Iphone 7', type='phone')
+
+## GADGET SIDE
+gadget = Gadget.objects.get(id=1)
+gadget_student_name = gadget.student.name
+
+# get only Talha's gadgets
+gadgets.filter(student__name="Talha")
+
 ```
