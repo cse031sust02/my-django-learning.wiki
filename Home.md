@@ -6,6 +6,9 @@ When a Django webpage is displayed, the process goes something like this:
 - the urls.py file identifies the proper URL route
 - the views.py file associated with that URL route then handles the HTTP request and do necessary things (like specifies the proper template, deal with database model, do logical operations etc) and then sends back an HTTP response to the user
 
+![django-flow](https://github.com/cse031sust02/my-django-learning/assets/12910423/29b4e641-a761-4c73-94ea-13327be87ff9)
+> image src : https://djangoforbeginners.com/hello-world/
+
 more details : https://docs.djangoproject.com/en/stable/intro/overview/#django-at-a-glance
 
 
