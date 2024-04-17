@@ -25,42 +25,22 @@ Views should have access to a *request* object – which stores metadata about t
 Function based views are written using a python function which receives the *request* object and returns an HttpResponse Object.
 
 ```python
-[urls.py]
+# URLconf
 from django.urls import path
 
 from . import views
 
 urlpatterns = [
-    path('articles/', views.artcile_list, name='article-list')
+    path("blog/", views.page),
 ]
-```
-
-```python
-[views.py]
-from rest_framework import status
-from rest_framework.decorators import api_view
-from rest_framework.response import Response
-
-from .models import Article
-from .serializers import ArticleSerializer
 
 
-@api_view(['GET', 'POST'])
-def artcile_list(request):
-    """
-    List all articles, or create a new article.
-    """
-    if request.method == 'GET':
-        Articles = Article.objects.all()
-        serializer = ArticleSerializer(Articles, many=True)
-        return Response(serializer.data)
+# View (in blog/views.py)
+from django.http import HttpResponse
 
-    elif request.method == 'POST':
-        serializer = ArticleSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+def page(request):
+    html = "<html><body>This is blog page</body></html>"
+    return HttpResponse(html)
 ```
 
 #### Function based generic views
