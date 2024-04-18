@@ -10,8 +10,8 @@ def page(request):
     return HttpResponse(html)
 ```
 
-### Function-based generic view: 
-Early in Django's development, common patterns in view development were identified. Function-based generic views were introduced to abstract these patterns and simplify view development for common cases.
+### Function-based generic view (*deprecated*): 
+Early in Django's development, common patterns in view development were identified. Function-based generic views were introduced to abstract these patterns and simplify view development for common cases. 
 
 # Class-based Views
 Django provides a set of classes that can be used as views. There are three base views (View, RedirectView, RedirectView) that offer much of the functionality needed for Django views.
