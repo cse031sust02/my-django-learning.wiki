@@ -47,7 +47,7 @@ def page(request):
 
 Early on it was recognized that there were common idioms and patterns found in view development. Function-based generic views were introduced to abstract these patterns and ease view development for the common cases.
 
-The problem with function-based generic views is that while they covered the simple cases well, there was no way to extend or customize them beyond some configuration options, limiting their usefulness in many real-world applications.
+The problem with function-based generic views is that while they covered the simple cases well, there was no way to extend or customize them beyond some configuration options, limiting their usefulness in many real-world applications. generic function-based views were [deprecated in Django 1.3](https://docs.djangoproject.com/en/4.2/releases/1.3/#function-based-generic-views) and removed completely in version 1.5.
 
 Src : [Django Docs](https://docs.djangoproject.com/en/3.0/topics/class-based-views/intro/#the-relationship-and-history-of-generic-views-class-based-views-and-class-based-generic-views)
 
