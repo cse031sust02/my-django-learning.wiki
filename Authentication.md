@@ -14,7 +14,7 @@ The auth system consists of:
 
 It is possible to customize authentication in Django
 
-### Getting started with Authentication  
+### Getting started with Authentication
 
 The easiest way to get started with authentication is to include the provided URLconf in django.contrib.auth.urls in our own URLconf.
 
@@ -36,24 +36,7 @@ accounts/password_reset/done/ [name='password_reset_done']
 accounts/reset/<uidb64>/<token>/ [name='password_reset_confirm']
 accounts/reset/done/ [name='password_reset_complete']
 ```
-
 We just need to make the templates to make the urls work.
-
-### Basic Authentication methods
- 
-- create users : use the `create_user()` helper
-- authenticate : use the `authenticate()` function to verify a set of credentials
-- login : attach the authenticated user to current session using the `login()` function
-- restrict/limit access :
-	- the raw way :
-		```
-		if request.user.is_authenticated:
-		    # Do something for authenticated users.
-		```
-	- using decorators : 
-		- use **login_required** decorator in our views to restrict unauthenticated users
-		- use **permission_required** decorator in our views to restrict unauthorized users
-- logout : logout a user using the logout() function. session data is cleaned out.
 
 ### Architecture
 
@@ -65,5 +48,54 @@ By default, Django uses sessions for authentication. Sessions are stored as cook
 
 When the client and the server will be running at different locations (such as different ports), We will not be allowing external domains access to our cookies (because of CORS and CSRF). So we have to find another alternative solution to using sessions.
 
+### Default Configuration
+
+Django's authentication system is part of the django.contrib.auth package. When you create a new Django project, the authentication system is enabled by default.
+
+#### Key Components
+- User Model: Django provides a built-in user model (django.contrib.auth.models.User) that includes fields like username, password, email, first_name, last_name, etc.
+- Authentication Views: Views for login, logout, and password management are included (LoginView, LogoutView, PasswordChangeView, etc.).
+- Forms: Django provides forms for authentication tasks, such as AuthenticationForm, UserCreationForm, and PasswordChangeForm.
+- Middleware: *AuthenticationMiddleware* and *SessionMiddleware* are included in the MIDDLEWARE setting to handle user sessions and authentication.
+
+#### Basic Authentication methods
+- create users : use the `create_user()` helper
+- authenticate : use the `authenticate()` function to verify a set of credentials
+- login : attach the authenticated user to current session using the `login()` function
+- set_password() : change a user's password programmatically
+- logout : logout a user using the logout() function. session data is cleaned out.
+- restrict/limit access :
+  - the raw way :
+    ```
+    if request.user.is_authenticated:
+        # Do something for authenticated users.
+    ```
+  - using decorators : 
+    - use **login_required** decorator in our views to restrict unauthenticated users
+    - use **permission_required** decorator in our views to restrict unauthorized users
+
+Django provide `request.user` attribute on every request which represents the current user. If the current user has not logged in, this attribute will be set to an instance of **AnonymousUser**, otherwise it will be an instance of **User**.
+
+The *is_authenticated* property allows us to determine if a user has successfully logged in and is currently authenticated. This is particularly useful when we want to restrict access to certain views or resources to authenticated users only.
+
+```python
+def my_view(request):
+    if request.user.is_authenticated:
+        # Do something for authenticated users
+        ...
+    else:
+        # Do something for anonymous users
+        ...
+```
+
+### Customization
+
+Customizing Django's authentication system allows you to tailor it to the specific needs of your project. Here are some common customizations:
+
+#### a. Custom User Model:
+Creating a custom user model is recommended if you need to extend or modify the default User model. This is done by subclassing AbstractBaseUser or AbstractUser.
+
+
 ## Source : 
 - [Official Doc](https://docs.djangoproject.com/en/stable/topics/auth)
+- [Customizing authentication in Django](https://docs.djangoproject.com/en/5.0/topics/auth/customizing/#auth-custom-user)
