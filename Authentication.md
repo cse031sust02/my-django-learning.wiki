@@ -198,5 +198,5 @@ AUTHENTICATION_BACKENDS = [
 
 
 ## Source : 
-- [Official Doc](https://docs.djangoproject.com/en/stable/topics/auth)
-- [Customizing authentication in Django](https://docs.djangoproject.com/en/5.0/topics/auth/customizing/#auth-custom-user)
+- [User authentication in Django](https://docs.djangoproject.com/en/stable/topics/auth)
+- [Customizing authentication in Django](https://docs.djangoproject.com/en/stable/topics/auth/customizing/#auth-custom-user)
