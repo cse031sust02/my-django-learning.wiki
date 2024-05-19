@@ -157,7 +157,7 @@ Update your settings.py to point to the new user model.
 AUTH_USER_MODEL = 'myapp.CustomUser'
 ```
 
-#### Custom Authentication Backends
+### Custom Authentication Backends
 If you need to authenticate users in a non-standard way (e.g., using email instead of username), you can create a custom authentication backend.
 
 1. Define the Backend:
